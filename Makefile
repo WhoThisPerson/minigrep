@@ -1,7 +1,8 @@
 CC     = gcc
 CFLAGS = -Wall -Wextra -std=gnu11 -Iinclude
 
-TARGET = main
+TARGET = minigrep
+SRCS   = $(wildcard src/*.c)
 
 ifdef DEBUG
 CFLAGS += -g -O0 -DDEBUG -DCOLOR -DERROR -DSUCCESS -DWARN -DINFO
@@ -16,10 +17,11 @@ else
     EXE =
 endif
 
-$(TARGET)$(EXE): main.c
-	$(CC) $(CFLAGS) -o $@ $<
+$(TARGET)$(EXE): $(SRCS)
+	$(CC) $(CFLAGS) -o $@ $(SRCS)
 
 .PHONY: clean debug
+
 clean:
 	$(RM) $(TARGET)$(EXE)
 
