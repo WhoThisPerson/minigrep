@@ -24,7 +24,7 @@ int compile_regex(regex_t *regex, const char *pattern, int ignore_case) {
 }
 
 int match_line(regex_t *regex, const char *line, regmatch_t *match) {
-    return regexec(regex, line, 1, match, 0) == 0;
+    return regexec(regex, line, 1, match, 0);
 }
 
 void free_regex(regex_t *regex) {

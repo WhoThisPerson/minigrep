@@ -4,6 +4,7 @@
 #include "args.h"
 #include "matcher.h"
 #include "file.h"
+#include "output.h"
 
 
 int main(int argc, char** argv) {
@@ -27,12 +28,17 @@ int main(int argc, char** argv) {
         return EXIT_FAILURE;
     }
 
+    RESULTS res;
+
     for (int i = 0; i < opts.path_count; i++) {
         const char *path = opts.paths[i];
+        res = process_path(path, &opts, &regex);
+        
         // Simply skips the path if it cannot be processed, but logs an error message.
-        if (process_path(path, &regex) != 0) {
-            fprintf(stderr, "Error processing path: %s\n", path);
-        }
+        if (res.error_occurred) fprintf(stderr, "Error processing path: %s\n", path);
+
+        debug("Successfully processed path: %s", path);
+
     }
 
     free_regex(&regex);
