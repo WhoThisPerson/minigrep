@@ -14,6 +14,7 @@
 typedef struct options {
     int ignore_case;     // Flag to indicate if case should be ignored in matching.
     int count;           // Flag to indicate if only the count of matches should be returned.
+    int recursive;       // Flag to indicate if directories should be processed recursively.
     const char *pattern; // The regex pattern to match against.
     char **paths;        // Array of paths (files or directories) to process.
     int path_count;      // Number of paths provided.
